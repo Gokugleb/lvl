@@ -1,0 +1,72 @@
+erDiagram
+    users ||--o{ teams : "капитан"
+    users ||--o{ team_members : "игрок"
+    teams ||--o{ team_members : "состав"
+    teams ||--o{ season_teams : "заявка"
+    seasons ||--o{ season_teams : "участники"
+    seasons ||--o{ matches : "матчи сезона"
+    teams ||--o{ matches : "хозяева / гости"
+    venues |o--o{ matches : "зал"
+    matches ||--o{ match_sets : "партии"
+    users |o--o{ news : "автор"
+    users {
+      SERIAL id PK
+      VARCHAR email UK "NOT NULL"
+      VARCHAR password_hash "NOT NULL"
+      VARCHAR full_name "NOT NULL"
+      VARCHAR phone
+      VARCHAR role "player | admin"
+      TIMESTAMP created_at
+    }
+    teams {
+      SERIAL id PK
+      VARCHAR name UK "NOT NULL"
+      INTEGER captain_id FK "RESTRICT"
+      TIMESTAMP created_at
+    }
+    team_members {
+      INTEGER team_id PK,FK
+      INTEGER user_id PK,FK
+      SMALLINT jersey_number "1..99"
+      VARCHAR position
+      TIMESTAMP joined_at
+    }
+    seasons {
+      SERIAL id PK
+      VARCHAR name UK
+      DATE start_date
+      DATE end_date
+      VARCHAR status "planned | active | finished"
+    }
+    season_teams {
+      INTEGER season_id PK,FK
+      INTEGER team_id PK,FK
+      VARCHAR status "pending | approved | rejected"
+    }
+    venues {
+      SERIAL id PK
+      VARCHAR name
+      VARCHAR address
+    }
+    matches {
+      SERIAL id PK
+      INTEGER season_id FK
+      INTEGER home_team_id FK
+      INTEGER away_team_id FK
+      INTEGER venue_id FK "SET NULL"
+      TIMESTAMP scheduled_at
+      VARCHAR status "scheduled | finished | cancelled"
+    }
+    match_sets {
+      INTEGER match_id PK,FK
+      SMALLINT set_number PK "1..5"
+      SMALLINT home_points
+      SMALLINT away_points
+    }
+    news {
+      SERIAL id PK
+      VARCHAR title
+      TEXT body
+      INTEGER author_id FK "SET NULL"
+      TIMESTAMP published_at
+    }

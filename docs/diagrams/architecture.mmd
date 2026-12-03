@@ -1,0 +1,9 @@
+flowchart LR
+    B["Браузер<br/>SPA: React + React Router"] -- "HTTP, JSON<br/>Authorization: Bearer JWT" --> V["Vite dev-сервер<br/>прокси /api"]
+    V --> E["Express API<br/>helmet, cors, rate-limit"]
+    E --> M["middleware/auth.js<br/>проверка JWT и роли"]
+    M --> R["routes/*.js<br/>auth, users, teams, seasons,<br/>matches, venues, news"]
+    R --> U["utils/<br/>validate, matchResult,<br/>permissions"]
+    R --> D["db.js<br/>пул соединений pg,<br/>транзакции"]
+    D --> P[("PostgreSQL<br/>таблицы + представления<br/>match_results, standings")]
+    E --> S["Swagger UI<br/>/api/docs"]
